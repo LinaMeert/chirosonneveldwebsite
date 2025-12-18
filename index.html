@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chiro Sonneveld</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+ <header>
+  <a href="index.html" class="brand">Chiro Sonneveld</a>
+
+  <button class="menu-toggle" aria-label="Menu">☀️</button>
+
+  <nav>
+    <ul id="menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">Missie & Visie</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  
+<section class="hero hero-animate">
+  <h1>Welkom bij Chiro Sonneveld</h1>
+  <p>
+    Elke zondag spel, vriendschap en plezier voor meisjes van 5 tot 18 jaar ☀️
+  </p>
+<p id="zon-tekst">
+  Klik op het zonnetje ☀️
+</p>
+
+<button id="zon-btn">☀️</button>
+
+
+  <section>
+  <h2>Onze extraatjes</h2>
+  <div class="cards">
+ 
+    <article class="card card-animate">
+      <img src="images/kamp.jpg" alt="Chiro kampen" class="zoomable">
+      <h3>Kampen</h3>
+      <p>Onvergetelijke zomerkampen vol spel en avontuur ☀️</p>
+    </article>
+
+   
+    <article class="card card-animate">
+      <img src="images/verhuur.jpg" alt="Verhuur van lokalen" class="zoomable">
+      <h3>Verhuur</h3>
+      <p>Onze lokalen zijn te huur voor groepen en activiteiten.</p>
+    </article>
+
+  
+    <article class="card card-animate">
+      <img src="images/zorgleiding.jpg" alt="Zorgleiding" class="zoomable">
+      <h3>Zorgleiding</h3>
+      <p>Extra aandacht en zorg zodat elk kind zich goed voelt.</p>
+    </article>
+  </div>
+</section>
+</section>
+
+</main>
+
+<footer>
+  <small>&copy; <span id="year"></span> Chiro Sonneveld</small>
+</footer>
+
+<script>
+  const toggle = document.querySelector('.menu-toggle');
+  const menu = document.getElementById('menu');
+
+  toggle.addEventListener('click', () => {
+    menu.classList.toggle('open');
+  });
+
+  document.getElementById('year').textContent =
+    new Date().getFullYear();
+  const btn = document.getElementById('zon-btn');
+  const tekst = document.getElementById('zon-tekst');
+
+  btn.addEventListener('click', () => {
+    tekst.textContent = 'Joepie!Tot zondag ☀️😄';
+  });
+  // Alle zoomable afbeeldingen selecteren
+  const images = document.querySelectorAll('.zoomable');
+
+  // Overlay aanmaken
+  const overlay = document.createElement('div');
+  overlay.classList.add('zoom-overlay');
+  const overlayImg = document.createElement('img');
+  overlay.appendChild(overlayImg);
+  document.body.appendChild(overlay);
+
+  // Klik op afbeelding → overlay tonen
+  images.forEach(img => {
+    img.addEventListener('click', () => {
+      overlayImg.src = img.src;
+      overlay.classList.add('active');
+    });
+  });
+
+  // Klik op overlay → sluiten
+  overlay.addEventListener('click', () => {
+    overlay.classList.remove('active');
+  });
+  <!-- If CSS is in the same folder -->
+<link rel="stylesheet" href="style.css">
+
+<!-- If CSS is in a "css" folder -->
+<link rel="stylesheet" href="css/style.css">
+
+<!-- Try absolute path for GitHub Pages -->
+<link rel="stylesheet" href="/style.css">
+</script>
+</body>
+</html>
+

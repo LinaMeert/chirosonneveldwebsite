@@ -1,0 +1,372 @@
+/* =========================
+   GOOGLE FONTS
+========================= */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Rum+Raisin&display=swap');
+
+/* =========================
+   KLEUREN & BASIS
+========================= */
+:root {
+  --beige: #eedfb9;
+  --rood: #f60626;
+  --marine: #f60626;
+  --accent: #ffd966;
+
+  --radius: 14px;
+  --maxw: 70rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Rum Raisin', sans-serif;
+  background-color: var(--beige);
+  color: var(--marine);
+  line-height: 1.7;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+  border-radius: var(--radius);
+}
+
+/* =========================
+   TYPOGRAFIE
+========================= */
+h1, h2, h3 {
+  font-family: 'DM Serif Display', serif;
+  letter-spacing: 0.5px;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+h1::after {
+  content: " ☀️";
+}
+
+h2::before {
+  content: "☀️ ";
+}
+
+p {
+  max-width: 65ch;
+}
+
+/* =========================
+   LAYOUT
+========================= */
+
+/* HERO */
+.hero {
+  background: linear-gradient(rgba(11,28,45,0.6), rgba(11,28,45,0.6)),
+              url('../images/hero.jpg') center/cover no-repeat;
+  color:  #eedfb9;
+  padding: 4rem 1.5rem;
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.hero h1 {
+  margin-bottom: 0.5rem;
+}
+
+.hero p {
+  max-width: 50ch;
+  margin: 0 auto;
+}
+
+/* CARDS */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background:   #f60626;
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 35px rgba(0,0,0,0.12);
+}
+
+.card img {
+  margin-bottom: 0.75rem;
+}
+
+/* MOBILE MENU */
+.menu-toggle {
+  display: none;
+  background: var(--rood);
+  color:  #16afd6;
+  border: none;
+  border-radius: 999px;
+  padding: .4rem .9rem;
+  font-size: 1.2rem;
+}
+
+@media (max-width: 700px) {
+  nav ul {
+    display: none;
+    flex-direction: column;
+    background:  #59d428;
+    padding: 1rem;
+    border-radius: var(--radius);
+  }
+
+  nav ul.open {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: inline-block;
+  }
+}
+
+/* ANIMATIES */
+section, .card {
+  animation: fadeUp .6s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+header, main, footer {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background:  #020b6c;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.brand {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.6rem;
+  text-decoration: none;
+  color: var(--marine);
+}
+
+.brand::after {
+  content: " ☀️";
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--marine);
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+}
+
+nav a:hover {
+  background-color: var(--accent);
+}
+
+[aria-current="page"] {
+  background-color: var(--rood);
+  color:   #ffd966;
+}
+
+/* =========================
+   SECTIES
+========================= */
+section {
+  background:   #020b6c;
+  padding: 1.5rem;
+  margin: 2rem 0;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+figure {
+  margin-top: 1.5rem;
+}
+
+figcaption {
+  font-size: 0.9rem;
+  color: #ffd966;
+  margin-top: 0.4rem;
+}
+
+/* =========================
+   CONTACTFORMULIER
+========================= */
+.contact-form {
+  display: grid;
+  gap: 0.8rem;
+  background: var(--beige);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+}
+
+.contact-form label {
+  font-weight: bold;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 0.6rem 0.7rem;
+  border-radius: 10px;
+  border: 2px solid var(--marine);
+  font-family: inherit;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--rood);
+}
+
+.contact-form button {
+  margin-top: 0.5rem;
+  align-self: flex-start;
+  background: var(--rood);
+  color: #eedfb9;
+  border: none;
+  border-radius: 999px;
+  padding: 0.6rem 1.4rem;
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.contact-form button::after {
+  content: " ☀️";
+}
+
+.contact-form button:hover {
+  background: var(--marine);
+}
+
+.form-note {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+footer::before {
+  content: "☀️ ☀️ ☀️";
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+main h2 + p {
+  color: var(--accent);
+}
+/* =========================
+   HOME ANIMATIES
+========================= */
+
+/* HERO */
+.hero-animate {
+  opacity: 0;
+  transform: translateY(40px);
+  animation: heroFade 1s ease forwards;
+}
+
+@keyframes heroFade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* CARDS */
+.card-animate {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: cardFade 0.7s ease forwards;
+}
+
+.card-animate:nth-child(1) { animation-delay: 0.2s; }
+.card-animate:nth-child(2) { animation-delay: 0.4s; }
+.card-animate:nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes cardFade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+#zon-btn {
+  font-size: 2rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+#zon-tekst {
+  font-weight: bold;
+}
+/* FOTO ZOOM BIJ KLIK */
+.zoom-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: zoom-out;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+  z-index: 999;
+}
+
+.zoom-overlay img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+
+.zoom-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
